@@ -211,6 +211,38 @@ export function App() {
 
   const compEditando = modalForm && modalForm !== "crear" ? modalForm : null;
 
+  // Modal para crear o editar una competición
+  const modalFormulario = (
+    <Modal
+      abierto={modalForm !== null}
+      onCerrar={() => setModalForm(null)}
+      titulo={
+        compEditando
+          ? `Editar: ${compEditando.nombre}`
+          : "Nueva Competición Europea"
+      }
+    >
+      <CompeticionForm
+        key={compEditando ? String(compEditando.id) : "crear"}
+        inicial={compEditando ?? undefined}
+        modo={compEditando ? "editar" : "crear"}
+        onGuardar={handleGuardar}
+        onCancelar={() => setModalForm(null)}
+      />
+    </Modal>
+  );
+
+  // Modal para ver el detalle de una competición
+  const modalDetalle = (
+    <Modal
+      abierto={detalle !== null}
+      onCerrar={() => setDetalle(null)}
+      titulo={detalle ? detalle.nombre : ""}
+    >
+      {detalle && <CompeticionDetalle competicion={detalle} />}
+    </Modal>
+  );
+
   return (
     <main>
       <header>
@@ -346,33 +378,8 @@ export function App() {
         </section>
       )}
 
-      {/* Modal para crear o editar */}
-      <Modal
-        abierto={modalForm !== null}
-        onCerrar={() => setModalForm(null)}
-        titulo={
-          compEditando
-            ? `Editar: ${compEditando.nombre}`
-            : "Nueva Competición Europea"
-        }
-      >
-        <CompeticionForm
-          key={compEditando ? String(compEditando.id) : "crear"}
-          inicial={compEditando ?? undefined}
-          modo={compEditando ? "editar" : "crear"}
-          onGuardar={handleGuardar}
-          onCancelar={() => setModalForm(null)}
-        />
-      </Modal>
-
-      {/* Modal de detalle */}
-      <Modal
-        abierto={detalle !== null}
-        onCerrar={() => setDetalle(null)}
-        titulo={detalle ? detalle.nombre : ""}
-      >
-        {detalle && <CompeticionDetalle competicion={detalle} />}
-      </Modal>
+      {modalFormulario}
+      {modalDetalle}
     </main>
   );
 }
