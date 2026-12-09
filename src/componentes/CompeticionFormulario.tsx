@@ -14,6 +14,7 @@ interface CompeticionFormProps {
   onCancelar: () => void;
 }
 
+// Formulario para crear o editar una competición (todos los campos obligatorios)
 export function CompeticionForm({
   inicial,
   modo,
@@ -37,6 +38,7 @@ export function CompeticionForm({
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
+    // Convierte el texto separado por comas en un array limpio
     const caracteristicas = caracteristicasTexto
       .split(",")
       .map((item) => item.trim())

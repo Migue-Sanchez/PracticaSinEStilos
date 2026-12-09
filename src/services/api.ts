@@ -1,13 +1,19 @@
-import type { Competicion, NuevaCompeticion } from "../types/Competicion";
-import type { Equipo, IdEntidad, NuevoEquipo } from "../types/Competicion";
+import type {
+  Competicion,
+  Equipo,
+  IdEntidad,
+  NuevaCompeticion,
+  NuevoEquipo,
+} from "../types/Competicion";
 
+// URL base donde corre json-server
 const BASE_URL = "http://localhost:3000";
 
-
-
+// Cliente genérico para operaciones CRUD sobre cualquier recurso del JSON
 function crearClienteRecurso<T, TNuevo>(recurso: string) {
   const urlRecurso = `${BASE_URL}/${recurso}`;
 
+  // Obtiene todos los registros
   async function getAll(signal?: AbortSignal): Promise<T[]> {
     const res = await fetch(urlRecurso, { signal });
     if (!res.ok) {
@@ -16,6 +22,7 @@ function crearClienteRecurso<T, TNuevo>(recurso: string) {
     return (await res.json()) as T[];
   }
 
+  // Crea un nuevo registro (POST)
   async function create(datos: TNuevo): Promise<T> {
     const res = await fetch(urlRecurso, {
       method: "POST",
@@ -28,6 +35,7 @@ function crearClienteRecurso<T, TNuevo>(recurso: string) {
     return (await res.json()) as T;
   }
 
+  // Actualiza un registro existente por id (PUT)
   async function update(id: IdEntidad, datos: TNuevo): Promise<T> {
     const res = await fetch(`${urlRecurso}/${id}`, {
       method: "PUT",
@@ -40,6 +48,7 @@ function crearClienteRecurso<T, TNuevo>(recurso: string) {
     return (await res.json()) as T;
   }
 
+  // Elimina un registro por id (DELETE)
   async function remove(id: IdEntidad): Promise<void> {
     const res = await fetch(`${urlRecurso}/${id}`, {
       method: "DELETE",
@@ -52,9 +61,11 @@ function crearClienteRecurso<T, TNuevo>(recurso: string) {
   return { getAll, create, update, remove };
 }
 
+// API activa de competiciones
 export const competicionesApi = crearClienteRecurso<
   Competicion,
   NuevaCompeticion
 >("competiciones");
 
+// API preparada para futuras ampliaciones (equipos y nuevas tablas)
 export const equiposApi = crearClienteRecurso<Equipo, NuevoEquipo>("equipos");

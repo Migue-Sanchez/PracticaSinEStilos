@@ -9,6 +9,7 @@ interface EquipoCardProps {
   onBorrar: (id: IdEntidad) => void;
 }
 
+// Extrae los ids de competiciones asignadas al equipo (soporta array o id único)
 function obtenerIdsCompeticiones(eq: Equipo): string[] {
   if (Array.isArray(eq.competicionesIds)) {
     return eq.competicionesIds.map(String);
@@ -19,6 +20,7 @@ function obtenerIdsCompeticiones(eq: Equipo): string[] {
   return [];
 }
 
+// Tarjeta de equipo conservada para futuras ampliaciones
 export function EquipoCard({
   equipo,
   competiciones,

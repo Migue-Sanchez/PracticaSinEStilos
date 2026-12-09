@@ -1,3 +1,7 @@
+// Identificador válido para registros de json-server (puede ser número o texto)
+export type IdEntidad = number | string;
+
+// Formatos disponibles para una competición
 export type TipoCompeticion =
   | "liga"
   | "copa"
@@ -7,6 +11,7 @@ export type TipoCompeticion =
   | "intercontinental"
   | "copaLiga";
 
+// Modelo principal de una competición en la base de datos
 export interface Competicion {
   id: IdEntidad;
   nombre: string;
@@ -22,6 +27,7 @@ export interface Competicion {
   equiposParticipantes?: string[];
 }
 
+// Datos necesarios para crear o actualizar una competición (sin id)
 export type NuevaCompeticion = Omit<Competicion, "id">;
 
 export const TIPOS_COMPETICION: readonly TipoCompeticion[] = [
@@ -44,8 +50,7 @@ export const ETIQUETAS_TIPO: Record<TipoCompeticion, string> = {
   copaLiga: "Copa de la liga",
 };
 
-export type IdEntidad = number | string;
-
+// Tipos conservados para futuras ampliaciones (equipos y nuevas entidades)
 export interface Equipo {
   id: IdEntidad;
   nombre: string;
@@ -58,4 +63,5 @@ export interface Equipo {
   activo: boolean;
   escudoUrl?: string;
 }
+
 export type NuevoEquipo = Omit<Equipo, "id">;

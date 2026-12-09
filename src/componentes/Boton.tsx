@@ -10,6 +10,7 @@ interface BotonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode;
 }
 
+// Botón reutilizable que bloquea clics mientras está cargando
 export function Boton({
   variante = "primary",
   tamano = "md",

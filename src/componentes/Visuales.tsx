@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 
+// Mapa de nombres normalizados de países/ámbitos a códigos de bandera
 const CODIGOS_PAIS: Record<string, string> = {
   espana: "es",
   spain: "es",
@@ -39,6 +40,7 @@ const CODIGOS_PAIS: Record<string, string> = {
   uefa: "eu",
 };
 
+// Quita tildes y pasa a minúsculas para comparar países fácilmente
 function normalizar(texto: string): string {
   return texto
     .toLowerCase()
@@ -47,6 +49,7 @@ function normalizar(texto: string): string {
     .trim();
 }
 
+// Muestra la bandera del país o un icono genérico si no se reconoce
 export function BanderaPais({ pais }: { pais: string }) {
   const clave = normalizar(pais);
   const codigo = CODIGOS_PAIS[clave];
@@ -66,8 +69,10 @@ export function BanderaPais({ pais }: { pais: string }) {
   );
 }
 
+// Caché en memoria para no repetir peticiones de escudo por el mismo equipo
 const cacheEscudos = new Map<string, string | null>();
 
+// Genera iniciales limpiando siglas comunes de clubes
 function obtenerIniciales(nombre: string): string {
   const palabras = nombre
     .trim()
@@ -82,6 +87,7 @@ function obtenerIniciales(nombre: string): string {
   return (palabras[0][0] + palabras[1][0]).toUpperCase();
 }
 
+// Escudo de equipo: usa URL directa, consulta TheSportsDB o muestra iniciales
 export function EscudoIniciales({
   nombre,
   escudoUrl,
@@ -117,7 +123,7 @@ export function EscudoIniciales({
         setUrlApi(badge);
       })
       .catch(() => {
-        // Silenciar errores de red/abort y usar iniciales
+        // Si falla la red, se muestran las iniciales como respaldo
       });
 
     return () => controller.abort();

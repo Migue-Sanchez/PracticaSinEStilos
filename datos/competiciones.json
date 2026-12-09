@@ -139,6 +139,19 @@
       ],
       "equiposParticipantes": [],
       "id": "ZhASmQM_41s"
+    },
+    {
+      "nombre": "LaLiga 2",
+      "pais": "España",
+      "anioFundacion": 1920,
+      "tipo": "liga",
+      "activa": true,
+      "notas": "Segunda division Española",
+      "caracteristicas": [
+        "VAR"
+      ],
+      "equiposParticipantes": [],
+      "id": "XbT50sdWfME"
     }
   ],
   "equipos": [],

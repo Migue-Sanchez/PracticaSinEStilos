@@ -13,6 +13,7 @@ interface TablaProps<T> {
   mensajeVacio?: string;
 }
 
+// Tabla genérica reutilizable para mostrar listas de cualquier entidad
 export function Tabla<T>({
   datos,
   columnas,

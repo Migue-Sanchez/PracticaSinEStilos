@@ -10,6 +10,7 @@ interface EquipoFormularioProps {
   onCancelar: () => void;
 }
 
+// Formulario de equipo conservado para futuras ampliaciones (escudo automático)
 export function EquipoFormulario({
   inicial,
   competiciones,

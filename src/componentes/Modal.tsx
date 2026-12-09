@@ -1,4 +1,5 @@
 import { useEffect, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import Boton from "./Boton";
 
 interface ModalProps {
@@ -8,7 +9,9 @@ interface ModalProps {
   children: ReactNode;
 }
 
+// Ventana modal superpuesta encima de toda la página mediante Portal
 export function Modal({ abierto, titulo, onCerrar, children }: ModalProps) {
+  // Permite cerrar el modal pulsando la tecla Escape
   useEffect(() => {
     if (!abierto) return;
 
@@ -22,16 +25,46 @@ export function Modal({ abierto, titulo, onCerrar, children }: ModalProps) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [abierto, onCerrar]);
 
+  // Evita que se haga scroll en la página de fondo mientras el modal está abierto
+  useEffect(() => {
+    if (!abierto) return;
+    const scrollAnterior = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = scrollAnterior;
+    };
+  }, [abierto]);
+
   if (!abierto) return null;
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-titulo"
       onClick={onCerrar}
+      style={{
+        position: "fixed",
+        inset: 0,
+        zIndex: 9999,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        backgroundColor: "rgba(0, 0, 0, 0.55)",
+      }}
     >
-      <div onClick={(e) => e.stopPropagation()}>
+      {/* Evita que hacer clic dentro del contenido cierre el modal */}
+      <div
+        onClick={(e) => e.stopPropagation()}
+        style={{
+          position: "relative",
+          maxHeight: "90vh",
+          overflowY: "auto",
+          backgroundColor: "#ffffff",
+          color: "#000000",
+          padding: "16px",
+        }}
+      >
         <div>
           <h2 id="modal-titulo">{titulo}</h2>
           <Boton
@@ -47,7 +80,8 @@ export function Modal({ abierto, titulo, onCerrar, children }: ModalProps) {
 
         <div>{children}</div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

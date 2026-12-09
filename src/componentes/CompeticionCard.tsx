@@ -4,7 +4,7 @@ import {
   type IdEntidad,
 } from "../types/Competicion";
 import Boton from "./Boton";
-import { BanderaPais } from "../componentes/Visuales";
+import { BanderaPais } from "./Visuales";
 
 interface CompeticionCardProps {
   competicion: Competicion;
@@ -15,6 +15,7 @@ interface CompeticionCardProps {
   onBorrar: (id: IdEntidad) => void;
 }
 
+// Tarjeta visual de una competición con acciones rápidas
 export function CompeticionCard({
   competicion,
   esFavorita,
@@ -54,10 +55,12 @@ export function CompeticionCard({
           <dt>Fundación:</dt>
           <dd>{competicion.anioFundacion}</dd>
         </div>
-        <div>
-          <dt>Equipos:</dt>
-          <dd>{competicion.numeroEquipos}</dd>
-        </div>
+        {competicion.numeroEquipos !== undefined && (
+          <div>
+            <dt>Equipos:</dt>
+            <dd>{competicion.numeroEquipos}</dd>
+          </div>
+        )}
       </dl>
 
       {competicion.notas && <p>{competicion.notas}</p>}

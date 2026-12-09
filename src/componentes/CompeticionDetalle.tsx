@@ -1,10 +1,11 @@
 import { ETIQUETAS_TIPO, type Competicion } from "../types/Competicion";
-import { BanderaPais } from "../componentes/Visuales";
+import { BanderaPais } from "./Visuales";
 
 interface CompeticionDetalleProps {
   competicion: Competicion;
 }
 
+// Vista detallada de una competición mostrada dentro de un modal
 export function CompeticionDetalle({ competicion }: CompeticionDetalleProps) {
   return (
     <div>
@@ -22,10 +23,12 @@ export function CompeticionDetalle({ competicion }: CompeticionDetalleProps) {
           <dt>Año de fundación</dt>
           <dd>{competicion.anioFundacion}</dd>
         </div>
-        <div>
-          <dt>Número de equipos</dt>
-          <dd>{competicion.numeroEquipos}</dd>
-        </div>
+        {competicion.numeroEquipos !== undefined && (
+          <div>
+            <dt>Número de equipos</dt>
+            <dd>{competicion.numeroEquipos}</dd>
+          </div>
+        )}
         <div>
           <dt>Confederación</dt>
           <dd>{competicion.confederacion || "UEFA"}</dd>
