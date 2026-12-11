@@ -1,19 +1,19 @@
 {
   "competiciones": [
     {
-      "id": "2",
-      "nombre": "LaLiga EA Sports",
+      "nombre": "LaLiga",
       "pais": "España",
-      "anioFundacion": 1929,
+      "anioFundacion": 1935,
       "tipo": "liga",
       "activa": true,
+      "notas": "Primera división del fútbol español con 20 equipos.",
       "caracteristicas": [
         "VAR",
         "Descensos",
         "Clasificación Europea"
       ],
       "equiposParticipantes": [],
-      "notas": "Primera división del fútbol español con 20 equipos."
+      "id": "2"
     },
     {
       "id": "3",
@@ -55,6 +55,7 @@
       "anioFundacion": 2020,
       "tipo": "continental",
       "activa": true,
+      "notas": "nueva competicion",
       "caracteristicas": [
         "VAR",
         "Fase Liga",
@@ -62,7 +63,6 @@
         "Coeficiente UEFA"
       ],
       "equiposParticipantes": [],
-      "notas": "",
       "id": "HtauCEqlL6c"
     },
     {
@@ -141,17 +141,30 @@
       "id": "ZhASmQM_41s"
     },
     {
-      "nombre": "LaLiga 2",
-      "pais": "España",
+      "nombre": "UEFA Champions League",
+      "pais": "Europa",
       "anioFundacion": 1920,
-      "tipo": "liga",
+      "tipo": "continental",
       "activa": true,
-      "notas": "Segunda division Española",
+      "notas": "Comopeticion europea",
       "caracteristicas": [
         "VAR"
       ],
       "equiposParticipantes": [],
-      "id": "XbT50sdWfME"
+      "id": "AQBDHX_JdDA"
+    },
+    {
+      "nombre": "Ligue 1",
+      "pais": "Francia",
+      "anioFundacion": 1950,
+      "tipo": "liga",
+      "activa": true,
+      "notas": "Liga de Francia",
+      "caracteristicas": [
+        "VAR"
+      ],
+      "equiposParticipantes": [],
+      "id": "XneAqvc5Xlc"
     }
   ],
   "equipos": [],
